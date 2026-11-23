@@ -1,0 +1,412 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/Users/qiyin/Desktop/ECE352_Project/processor_v3_verilog
+vALU
+Z0 !s110 1795441183
+!i10b 1
+!s100 R^oCDg>FoU<SKfEK939aF1
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+I85k>4T?98m1S52lm>lEY[1
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 dC:/Ece352_Project/processor_v3_verilog
+Z4 w1795424564
+8ALU.v
+FALU.v
+!i122 126
+L0 23 42
+Z5 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z6 !s108 1795441183.000000
+!s107 ALU.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|ALU.v|
+!i113 1
+Z7 o-vlog01compat -work work
+Z8 tCvgOpt 0
+n@a@l@u
+vchooseHEXs
+R0
+!i10b 1
+!s100 GoI@G]V>J6[G[CDnORlMK2
+R1
+IJmaFF_ChTWnQVLdheeGl22
+R2
+R3
+R4
+Z9 8HEX.v
+Z10 FHEX.v
+!i122 129
+L0 29 29
+R5
+r1
+!s85 0
+31
+R6
+Z11 !s107 HEX.v|
+Z12 !s90 -reportprogress|300|-vlog01compat|-work|work|HEX.v|
+!i113 1
+R7
+R8
+nchoose@h@e@xs
+vDataMemory
+R0
+!i10b 1
+!s100 cP<ZHkiKMXUm=kI8o<zCm2
+R1
+IKgY56NN8?3chWO4696Rdi3
+R2
+R3
+R4
+8DataMemory.v
+FDataMemory.v
+!i122 124
+L0 39 58
+R5
+r1
+!s85 0
+31
+R6
+!s107 DataMemory.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|DataMemory.v|
+!i113 1
+R7
+R8
+n@data@memory
+vDualMem
+R0
+!i10b 1
+!s100 >momXdfA?=i70V2YkHkJ=2
+R1
+IT@YkLOC:7QNWj4n?_[kk:3
+R2
+R3
+R4
+8DualMem.v
+FDualMem.v
+!i122 123
+L0 39 79
+R5
+r1
+!s85 0
+31
+Z13 !s108 1795441182.000000
+!s107 DualMem.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|DualMem.v|
+!i113 1
+R7
+R8
+n@dual@mem
+vFSM
+R0
+!i10b 1
+!s100 gKn6hWWIi;@NfJAJ?0D=A1
+R1
+I[N;>mVZ_Qz<f;UU5PP?ge2
+R2
+R3
+w1795441165
+8FSM.v
+FFSM.v
+!i122 130
+L0 20 427
+R5
+r1
+!s85 0
+31
+R6
+!s107 FSM.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|FSM.v|
+!i113 1
+R7
+R8
+n@f@s@m
+vHEX
+R0
+!i10b 1
+!s100 CL`[<56WOj_7l?dlmR=]B3
+R1
+I]JHEc:19Nmk=4D`ojkZMP3
+R2
+R3
+R4
+R9
+R10
+!i122 129
+L0 108 30
+R5
+r1
+!s85 0
+31
+R6
+R11
+R12
+!i113 1
+R7
+R8
+n@h@e@x
+vHEXs
+R0
+!i10b 1
+!s100 Ol<Jl<>b?L0N<AO8==mO00
+R1
+I4L7^Z`HHOd@63mLYdKeY?2
+R2
+R3
+R4
+R9
+R10
+!i122 129
+L0 59 48
+R5
+r1
+!s85 0
+31
+R6
+R11
+R12
+!i113 1
+R7
+R8
+n@h@e@xs
+vmemory
+Z14 !s110 1795441182
+!i10b 1
+!s100 A]3kh1T_<Ym@Uhl?E7FC20
+R1
+I9BkfC8HR7gAKl<Uz<Z>m_0
+R2
+R3
+R4
+8memory.v
+Fmemory.v
+!i122 122
+L0 20 45
+R5
+r1
+!s85 0
+31
+R13
+!s107 memory.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|memory.v|
+!i113 1
+R7
+R8
+vmulticycle
+R14
+!i10b 1
+!s100 lRjBFa^NC1e_ZGfbBHl8b2
+R1
+IY<iPPeILPjjmX=ffPZ9nZ2
+R2
+R3
+w1795436471
+8multicycle.v
+Fmulticycle.v
+!i122 118
+L0 27 218
+R5
+r1
+!s85 0
+31
+R13
+!s107 multicycle.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|multicycle.v|
+!i113 1
+R7
+R8
+vmulticycle_tb
+R0
+!i10b 1
+!s100 ZDmZZVo`WY=D1Ea@P9NfO3
+R1
+IlcA>Of7n^?CL@3L:JAP621
+R2
+R3
+R4
+8multicycle_tb.v
+Fmulticycle_tb.v
+!i122 131
+L0 10 30
+R5
+r1
+!s85 0
+31
+R6
+!s107 multicycle_tb.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|multicycle_tb.v|
+!i113 1
+R7
+R8
+vmux2to1_2bit
+R14
+!i10b 1
+!s100 ?_lPelC^S@z<e;z1QoFGS3
+R1
+I9<X56lWYNH5`20=zBaL:N3
+R2
+R3
+R4
+8mux2to1_2bit.v
+Fmux2to1_2bit.v
+!i122 120
+Z15 L0 3 14
+R5
+r1
+!s85 0
+31
+R13
+!s107 mux2to1_2bit.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_2bit.v|
+!i113 1
+R7
+R8
+vmux2to1_8bit
+R14
+!i10b 1
+!s100 5m1nj@T<gn8cg2BccMCnK1
+R1
+IeMi1;CUZGJ]X3PFF8OaLg0
+R2
+R3
+R4
+8mux2to1_8bit.v
+Fmux2to1_8bit.v
+!i122 119
+R15
+R5
+r1
+!s85 0
+31
+R13
+!s107 mux2to1_8bit.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_8bit.v|
+!i113 1
+R7
+R8
+vmux5to1_8bit
+R14
+!i10b 1
+!s100 [IM]K9LJNcEb9hehTUnLz3
+R1
+I49YV2HnzLndZekK=Go6TI3
+R2
+R3
+R4
+8mux5to1_8bit.v
+Fmux5to1_8bit.v
+!i122 121
+L0 3 30
+R5
+r1
+!s85 0
+31
+R13
+!s107 mux5to1_8bit.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|mux5to1_8bit.v|
+!i113 1
+R7
+R8
+vregister_8bit
+R0
+!i10b 1
+!s100 ii8gN`<9BV48Qg<;MhWM<1
+R1
+IgoFD?aCDeXoFiYUVCaYb00
+R2
+R3
+R4
+8register_8bit.v
+Fregister_8bit.v
+!i122 125
+L0 4 22
+R5
+r1
+!s85 0
+31
+R6
+!s107 register_8bit.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|register_8bit.v|
+!i113 1
+R7
+R8
+vRF
+R0
+!i10b 1
+!s100 z1i]4BhPcVW@H:3Vf_LS>0
+R1
+I7zHk]g1g@;no01`hPhdKz0
+R2
+R3
+R4
+8RF.v
+FRF.v
+!i122 127
+L0 26 68
+R5
+r1
+!s85 0
+31
+R6
+!s107 RF.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|RF.v|
+!i113 1
+R7
+R8
+n@r@f
+vsExtend
+R0
+!i10b 1
+!s100 QX<>kKh>hM?WHhbiP<:A;0
+R1
+Ij9^O79B3hULI`IPWW]=5E2
+R2
+R3
+R4
+Z16 8extend.v
+Z17 Fextend.v
+!i122 128
+L0 38 7
+R5
+r1
+!s85 0
+31
+R6
+Z18 !s107 extend.v|
+Z19 !s90 -reportprogress|300|-vlog01compat|-work|work|extend.v|
+!i113 1
+R7
+R8
+ns@extend
+vzExtend
+R0
+!i10b 1
+!s100 [NX:<^GKLnKDZWdYbd6342
+R1
+IcR4f@6=VZllbA<UDBi<2D0
+R2
+R3
+R4
+R16
+R17
+!i122 128
+L0 29 8
+R5
+r1
+!s85 0
+31
+R6
+R18
+R19
+!i113 1
+R7
+R8
+nz@extend
