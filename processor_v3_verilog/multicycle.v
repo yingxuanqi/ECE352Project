@@ -53,6 +53,30 @@ reg		N, Z;
 wire stopped;
 reg [15:0] cycle_counter;
 
+// Vector Datapath
+wire [31:0] X1wire, X2wire;
+wire [31:0] vdata1, vdata2;
+wire X1Load, X2Load;
+wire [7:0] Sum0, Sum1, Sum2, Sum3;
+
+wire [7:0] T0wire, T1wire, T2wire, T3wire;
+wire [7:0] T0in, T1in, T2in, T3in;
+
+wire TSel;
+wire T0Ld, T1Ld, T2Ld, T3Ld;
+
+wire [2:0] MemDataSel;
+wire [7:0] MemDataIn;
+
+wire [7:0] R2Plus1;
+wire [7:0] R2in;
+wire R2Sel;
+wire R2Load;
+
+wire [31:0] vdataw;
+wire VRFWrite;
+wire [31:0] vr0, vr1, vr2, vr3;
+assign vdataw = {T3wire, T2wire, T1wire, T0wire};
 
 // ------------------------ Input Assignment ------------------------ //
 assign	clock = KEY[1];
@@ -61,7 +85,7 @@ assign	reset =  ~KEY[0]; // KEY is active high
 
 // ------------------- DE2 compatible HEX display ------------------- //
 HEXs	HEX_display(
-	.in0(reg0),.in1(reg1),.in2(reg2),.in3(reg3),.selH(SW[7:0]),
+	.in0(reg0),.in1(reg1),.in2(reg2),.in3(reg3),.selH({3'b000, SW[4:0]}),
 	.out0(HEX0),.out1(HEX1),.out2(HEX2),.out3(HEX3),
 	.out4(HEX4),.out5(HEX5)
 );
@@ -92,9 +116,25 @@ FSM		Control(
 	.stopped(stopped)
 );
 
+VRF VRF_block(
+    .clock(clock),
+    .reset(reset),
+    .VRFWrite(VRFWrite),
+    .vdataw(vdataw),
+    .vreg1(IR[7:6]),
+    .vreg2(IR[5:4]),
+    .vregw(IR[7:6]),
+    .vdata1(vdata1),
+    .vdata2(vdata2),
+    .vr0(vr0),
+    .vr1(vr1),
+    .vr2(vr2),
+    .vr3(vr3)
+);
+
 memory	DataMem(
 	.MemRead(MemRead),.wren(MemWrite),.clock(clock),
-	.address(AddrWire),.data(R1wire),.q(MEMwire)
+	.address(AddrWire),.data(MemDataIn),.q(MEMwire)
 );
 
 ALU		ALU(
@@ -129,9 +169,10 @@ register_8bit	R1(
 	.data(RFout1wire),.q(R1wire)
 );
 
-register_8bit	R2(
-	.clock(clock),.aclr(reset),.enable(R1R2Load),
-	.data(RFout2wire),.q(R2wire)
+register_8bit R2(
+    .clock(clock),.aclr(reset),
+    .enable(R2Load),
+    .data(R2in),.q(R2wire)
 );
 
 register_8bit	ALUOut_reg(
@@ -164,6 +205,79 @@ mux5to1_8bit 		ALU2_mux(
 	.data3x(ZE5wire),.data4x(ZE3wire),.sel(ALU2),.result(ALU2wire)
 );
 
+register_32bit X1(
+    .clock(clock),.aclr(reset),.enable(X1Load),
+    .data(vdata1),.q(X1wire)
+);
+
+register_32bit X2(
+    .clock(clock),.aclr(reset),.enable(X2Load),
+    .data(vdata2),.q(X2wire)
+);
+
+// Vector Temporary Register Input MUXs
+
+mux2to1_8bit T0_mux(
+    .data0x(Sum0),.data1x(MEMwire),
+    .sel(TSel),.result(T0in)
+);
+
+mux2to1_8bit T1_mux(
+    .data0x(Sum1),.data1x(MEMwire),
+    .sel(TSel),.result(T1in)
+);
+
+mux2to1_8bit T2_mux(
+    .data0x(Sum2),.data1x(MEMwire),
+    .sel(TSel),.result(T2in)
+);
+
+mux2to1_8bit T3_mux(
+    .data0x(Sum3),.data1x(MEMwire),
+    .sel(TSel),.result(T3in)
+);
+
+// Vector Temporary Registers
+
+register_8bit T0(
+    .clock(clock),.aclr(reset),.enable(T0Ld),
+    .data(T0in),.q(T0wire)
+);
+
+register_8bit T1(
+    .clock(clock),.aclr(reset),.enable(T1Ld),
+    .data(T1in),.q(T1wire)
+);
+
+register_8bit T2(
+    .clock(clock),.aclr(reset),.enable(T2Ld),
+    .data(T2in),.q(T2wire)
+);
+
+register_8bit T3(
+    .clock(clock),.aclr(reset),.enable(T3Ld),
+    .data(T3in),.q(T3wire)
+);
+
+mux5to1_8bit MemData_mux(
+    .data0x(R1wire),
+    .data1x(X1wire[7:0]),
+    .data2x(X1wire[15:8]),
+    .data3x(X1wire[23:16]),
+    .data4x(X1wire[31:24]),
+    .sel(MemDataSel),
+    .result(MemDataIn)
+);
+
+assign Sum0 = X1wire[7:0]   + X2wire[7:0];
+assign Sum1 = X1wire[15:8]  + X2wire[15:8];
+assign Sum2 = X1wire[23:16] + X2wire[23:16];
+assign Sum3 = X1wire[31:24] + X2wire[31:24];
+
+
+assign R2Plus1 = R2wire + 8'd1;
+
+
 sExtend		SE4(.in(IR[7:4]),.out(SE4wire));
 zExtend		ZE3(.in(IR[5:3]),.out(ZE3wire));
 zExtend		ZE5(.in(IR[7:3]),.out(ZE5wire));
@@ -171,6 +285,31 @@ zExtend		ZE5(.in(IR[7:3]),.out(ZE5wire));
 defparam	SE4.n = 4;
 defparam	ZE3.n = 3;
 defparam	ZE5.n = 5;
+
+mux2to1_8bit R2_mux(
+    .data0x(RFout2wire),
+    .data1x(R2Plus1),
+    .sel(R2Sel),
+    .result(R2in)
+);
+
+// Temporary control signals
+// fix this after finish fsm
+assign MemDataSel = 3'b000;
+assign R2Sel = 1'b0;
+assign R2Load = R1R2Load;
+assign VRFWrite = 1'b0;
+
+assign X1Load = 1'b0;
+assign X2Load = 1'b0;
+
+assign TSel = 1'b0;
+
+assign T0Ld = 1'b0;
+assign T1Ld = 1'b0;
+assign T2Ld = 1'b0;
+assign T3Ld = 1'b0;
+
 
 always@(posedge clock or posedge reset)
 begin

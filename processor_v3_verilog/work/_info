@@ -10,23 +10,23 @@ z2
 cModel Technology
 dC:/Users/qiyin/Desktop/ECE352_Project/processor_v3_verilog
 vALU
-Z0 !s110 1795441183
+Z0 !s110 1796047782
 !i10b 1
 !s100 R^oCDg>FoU<SKfEK939aF1
 Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
 I85k>4T?98m1S52lm>lEY[1
 Z2 VDg1SIo80bB@j0V0VzS_@n1
-Z3 dC:/Ece352_Project/processor_v3_verilog
+Z3 dC:/users/qiyin/Desktop/ECE352_Project/ECE352_Project/processor_v3_verilog
 Z4 w1795424564
 8ALU.v
 FALU.v
-!i122 126
+!i122 203
 L0 23 42
 Z5 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z6 !s108 1795441183.000000
+Z6 !s108 1796047782.000000
 !s107 ALU.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|ALU.v|
 !i113 1
@@ -44,7 +44,7 @@ R3
 R4
 Z9 8HEX.v
 Z10 FHEX.v
-!i122 129
+!i122 206
 L0 29 29
 R5
 r1
@@ -68,7 +68,7 @@ R3
 R4
 8DataMemory.v
 FDataMemory.v
-!i122 124
+!i122 201
 L0 39 58
 R5
 r1
@@ -92,13 +92,13 @@ R3
 R4
 8DualMem.v
 FDualMem.v
-!i122 123
+!i122 200
 L0 39 79
 R5
 r1
 !s85 0
 31
-Z13 !s108 1795441182.000000
+R6
 !s107 DualMem.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|DualMem.v|
 !i113 1
@@ -106,17 +106,17 @@ R7
 R8
 n@dual@mem
 vFSM
-R0
+Z13 !s110 1796047783
 !i10b 1
 !s100 gKn6hWWIi;@NfJAJ?0D=A1
 R1
 I[N;>mVZ_Qz<f;UU5PP?ge2
 R2
 R3
-w1795441165
+w1795441164
 8FSM.v
 FFSM.v
-!i122 130
+!i122 207
 L0 20 427
 R5
 r1
@@ -140,7 +140,7 @@ R3
 R4
 R9
 R10
-!i122 129
+!i122 206
 L0 108 30
 R5
 r1
@@ -164,7 +164,7 @@ R3
 R4
 R9
 R10
-!i122 129
+!i122 206
 L0 59 48
 R5
 r1
@@ -178,7 +178,7 @@ R7
 R8
 n@h@e@xs
 vmemory
-Z14 !s110 1795441182
+R0
 !i10b 1
 !s100 A]3kh1T_<Ym@Uhl?E7FC20
 R1
@@ -188,43 +188,43 @@ R3
 R4
 8memory.v
 Fmemory.v
-!i122 122
+!i122 199
 L0 20 45
 R5
 r1
 !s85 0
 31
-R13
+R6
 !s107 memory.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|memory.v|
 !i113 1
 R7
 R8
 vmulticycle
-R14
+R0
 !i10b 1
-!s100 lRjBFa^NC1e_ZGfbBHl8b2
+!s100 D;FH=5SkBbIEk``]bcfXV3
 R1
-IY<iPPeILPjjmX=ffPZ9nZ2
+IA9JbU?oIUbm7C?]]YNVEa1
 R2
 R3
-w1795436471
+w1796044041
 8multicycle.v
 Fmulticycle.v
-!i122 118
-L0 27 218
+!i122 195
+L0 27 357
 R5
 r1
 !s85 0
 31
-R13
+R6
 !s107 multicycle.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|multicycle.v|
 !i113 1
 R7
 R8
 vmulticycle_tb
-R0
+R13
 !i10b 1
 !s100 ZDmZZVo`WY=D1Ea@P9NfO3
 R1
@@ -234,20 +234,20 @@ R3
 R4
 8multicycle_tb.v
 Fmulticycle_tb.v
-!i122 131
+!i122 208
 L0 10 30
 R5
 r1
 !s85 0
 31
-R6
+Z14 !s108 1796047783.000000
 !s107 multicycle_tb.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|multicycle_tb.v|
 !i113 1
 R7
 R8
 vmux2to1_2bit
-R14
+R0
 !i10b 1
 !s100 ?_lPelC^S@z<e;z1QoFGS3
 R1
@@ -257,20 +257,20 @@ R3
 R4
 8mux2to1_2bit.v
 Fmux2to1_2bit.v
-!i122 120
+!i122 197
 Z15 L0 3 14
 R5
 r1
 !s85 0
 31
-R13
+R6
 !s107 mux2to1_2bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_2bit.v|
 !i113 1
 R7
 R8
 vmux2to1_8bit
-R14
+R0
 !i10b 1
 !s100 5m1nj@T<gn8cg2BccMCnK1
 R1
@@ -280,20 +280,20 @@ R3
 R4
 8mux2to1_8bit.v
 Fmux2to1_8bit.v
-!i122 119
+!i122 196
 R15
 R5
 r1
 !s85 0
 31
-R13
+R6
 !s107 mux2to1_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_8bit.v|
 !i113 1
 R7
 R8
 vmux5to1_8bit
-R14
+R0
 !i10b 1
 !s100 [IM]K9LJNcEb9hehTUnLz3
 R1
@@ -303,15 +303,38 @@ R3
 R4
 8mux5to1_8bit.v
 Fmux5to1_8bit.v
-!i122 121
+!i122 198
 L0 3 30
 R5
 r1
 !s85 0
 31
-R13
+R6
 !s107 mux5to1_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux5to1_8bit.v|
+!i113 1
+R7
+R8
+vregister_32bit
+R13
+!i10b 1
+!s100 hIc^31@ilD2:nSh5A;fgl1
+R1
+Ic76aU68lB7P29D;GzM>Jh1
+R2
+R3
+w1796040937
+8register_32bit.v
+Fregister_32bit.v
+!i122 210
+Z16 L0 4 22
+R5
+r1
+!s85 0
+31
+R14
+!s107 register_32bit.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|register_32bit.v|
 !i113 1
 R7
 R8
@@ -326,8 +349,8 @@ R3
 R4
 8register_8bit.v
 Fregister_8bit.v
-!i122 125
-L0 4 22
+!i122 202
+R16
 R5
 r1
 !s85 0
@@ -349,7 +372,7 @@ R3
 R4
 8RF.v
 FRF.v
-!i122 127
+!i122 204
 L0 26 68
 R5
 r1
@@ -371,21 +394,67 @@ Ij9^O79B3hULI`IPWW]=5E2
 R2
 R3
 R4
-Z16 8extend.v
-Z17 Fextend.v
-!i122 128
+Z17 8extend.v
+Z18 Fextend.v
+!i122 205
 L0 38 7
 R5
 r1
 !s85 0
 31
 R6
-Z18 !s107 extend.v|
-Z19 !s90 -reportprogress|300|-vlog01compat|-work|work|extend.v|
+Z19 !s107 extend.v|
+Z20 !s90 -reportprogress|300|-vlog01compat|-work|work|extend.v|
 !i113 1
 R7
 R8
 ns@extend
+vvector_tb
+!s110 1796045616
+!i10b 1
+!s100 BZ@bZ?SAJ<W^N;7iGH4f:0
+R1
+IczF@I^YA9djRbTmnG;4X`0
+R2
+R3
+w1796045398
+8vector_tb.v
+Fvector_tb.v
+!i122 178
+L0 3 207
+R5
+r1
+!s85 0
+31
+!s108 1796045616.000000
+!s107 vector_tb.v|
+!s90 -reportprogress|300|vector_tb.v|
+!i113 1
+R8
+vVRF
+R13
+!i10b 1
+!s100 Dg@Vgkaijj9ANn34H5<Th3
+R1
+IWJQY=XaV?@56WMLOm=Z6X0
+R2
+R3
+w1796044012
+8VRF.v
+FVRF.v
+!i122 209
+L0 1 70
+R5
+r1
+!s85 0
+31
+R14
+!s107 VRF.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|VRF.v|
+!i113 1
+R7
+R8
+n@v@r@f
 vzExtend
 R0
 !i10b 1
@@ -395,17 +464,17 @@ IcR4f@6=VZllbA<UDBi<2D0
 R2
 R3
 R4
-R16
 R17
-!i122 128
+R18
+!i122 205
 L0 29 8
 R5
 r1
 !s85 0
 31
 R6
-R18
 R19
+R20
 !i113 1
 R7
 R8
